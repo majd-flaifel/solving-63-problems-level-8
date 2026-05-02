@@ -1,20 +1,56 @@
-// Prob 1.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
 
 #include <iostream>
+using namespace std;
 
+int ReadYear() {
+	float Num = 0;
+	cout << "Enter a Number? ";
+	cin >> Num;
+	return Num;
+}
+string NumberToText(int Num) {
+
+	if (Num == 0) {
+		return "";
+	}
+	if (Num >= 1 && Num <= 19) {
+
+		string arr[] = { "","one","two","three","four","five","six","seven"
+		,"eight","nine","ten","eleven","twelve","thirteen","fourteen"
+		,"fifteen","sixteen","seventeen","eightenn","nineteen" };
+
+		return arr[Num] + " ";
+	}
+	if (Num >= 20 && Num <= 99) {
+
+		string arr[] = { "","","twenty","thirty","fourty","fifty","sixty",
+		"seventy","eighty","ninety"};
+
+		return arr[Num / 10] + " " + NumberToText(Num % 10);
+	}
+	if (Num >= 100 && Num <= 199) {
+
+		return "One hundred " + NumberToText(Num % 100);
+	}
+	if (Num >= 200 && Num <= 999) {
+		return NumberToText(Num / 100) + "hundreds " + NumberToText(Num % 100);
+	}
+	if (Num >= 1000 && Num <= 1999) {
+		return "One thousand " + NumberToText(Num % 1000);
+	}
+	if (Num >= 2000 && Num <= 999999) {
+		return NumberToText(Num / 1000) + "thousands " + NumberToText(Num & 1000);
+	}
+	if (Num <= 1000000 && 1999999) {
+		return "One million " + NumberToText(Num % 1000000);
+	}
+	if (Num >= 2000000 && Num <= 999999999) {
+		return NumberToText(Num / 1000000) + "millions " + NumberToText(Num & 1000000);
+	}
+}
 int main()
 {
-    std::cout << "Hello World!\n";
+	int Num = ReadYear();
+	cout << NumberToText(Num);
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
